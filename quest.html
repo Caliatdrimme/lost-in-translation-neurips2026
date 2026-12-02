@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest · Lost in Translation, Found in Interdisciplinarity</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12263f; --paper: #f6f9fb; --card: #ffffff; --lagoon: #067373; --sun: #ffc247;
+    --mist: #d6e2ec; --faint: #5f7389;
+    --tile-a: #7fd8cf; --tile-b: #ffc247; --tile-c: #ff8f7a; --tile-d: #b9b2ff; --tile-ink: #12263f;
+    --shadow: #12263f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #e9f0f8; --paper: #0d1b2e; --card: #142a45; --lagoon: #5fd3cf; --mist: #2a4262; --faint: #9db3c9;
+      --shadow: #5fd3cf;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Source Serif 4", Georgia, serif; font-size: 1.1rem; line-height: 1.5; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+  h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.05; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  p { margin: 0 0 0.9rem; }
+  .small { font-size: 0.95rem; color: var(--faint); }
+  label { display: block; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0.8rem 0 0.25rem; }
+  input, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 0.55rem 0.7rem; }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--lagoon); outline-offset: 2px; }
+  .progress { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; margin: 1rem 0 0.4rem; }
+  .bar { height: 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); overflow: hidden; margin-bottom: 1.2rem; }
+  .bar > div { height: 100%; width: 0; background: var(--lagoon); transition: width 0.25s; }
+  .task { margin: 0 0 1.4rem; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--shadow); overflow: hidden; }
+  .task header { background: var(--tile); color: var(--tile-ink); padding: 0.6rem 1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; border-bottom: 3px solid var(--ink); }
+  .task h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.1; margin: 0; }
+  .task header span { font-size: 0.95rem; font-style: italic; }
+  .task .body { padding: 0.9rem 1rem 1rem; }
+  .prompt { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.7rem; }
+  .btn { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 1rem; color: var(--tile-ink); background: var(--tile-a); border: 2.5px solid var(--ink); border-radius: 999px; padding: 0.5rem 1.1rem; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 3px 0 var(--shadow); }
+  .btn.alt { background: var(--card); color: var(--ink); }
+  .btn.small-btn { font-size: 0.9rem; padding: 0.3rem 0.85rem; }
+  .task details.pr.done .done-label, .task details.pr.done label { color: var(--tile-ink); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+  details.ans { margin: 0.3rem 0 0.2rem; }
+  details.ans summary { cursor: pointer; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--lagoon); }
+  details.ans p { margin: 0.4rem 0 0; font-style: italic; }
+  .team { margin: 0.2rem 0 0.4rem; }
+  .clue { margin: 0.7rem 0 0.2rem; padding: 0.7rem 0.9rem; border: 2.5px dashed var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 1.25rem; line-height: 1.4; }
+  details.pr.done .clue { color: var(--ink); }
+  .done-label { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; cursor: pointer; font-size: 1rem; }
+  .done-label input { width: 1.4rem; height: 1.4rem; accent-color: var(--lagoon); }
+  .t1 { --tile: var(--tile-a); } .t2 { --tile: var(--tile-b); } .t3 { --tile: var(--tile-c); } .t4 { --tile: var(--tile-d); } .t5 { --tile: var(--tile-a); }
+  details.pr { border: 2px solid var(--ink); border-radius: 12px; margin: 0.6rem 0; background: var(--paper); }
+  details.pr > summary { cursor: pointer; padding: 0.6rem 0.8rem; font-size: 1.05rem; line-height: 1.35; list-style: none; position: relative; padding-right: 2rem; }
+  details.pr > summary::-webkit-details-marker { display: none; }
+  details.pr > summary::after { content: "+"; position: absolute; right: 0.8rem; top: 0.45rem; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--lagoon); }
+  details.pr[open] > summary::after { content: "\2212"; }
+  details.pr.done { background: var(--tile); color: var(--tile-ink); }
+  details.pr.done > summary::after { content: "\2713"; color: var(--tile-ink); }
+  details.pr .inner { padding: 0 0.8rem 0.9rem; }
+  .count { margin-bottom: 0.2rem; }
+  .start { display: inline-block; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--sun); color: #12263f; border: 2px solid var(--ink); border-radius: 999px; padding: 0.05rem 0.5rem; margin-right: 0.5rem; vertical-align: 0.1em; }
+  section.panel { margin-top: 1.8rem; }
+  h2.sec { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 1.4rem; margin: 0 0 0.5rem; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your quest</h1>
+  <p>Every challenge is a team challenge. Each of you gets something different, whether it's a fact, a role or a point of view, and the pod only solves it by putting everyone's piece together. Work through them in any order and at your own pace. Open a prompt, jot down what your pod found, and tick it off when you're done. Try at least one of each type. Not sure where to begin? Each type has one prompt marked Start here.</p>
+  <p class="small">Everything you write stays on this phone. At the bottom you can copy, download or email it to yourself.</p>
+
+  <label for="pod">Who's in your pod? (optional)</label>
+  <input id="pod" autocomplete="off" placeholder="Names, so you remember who you worked with">
+
+  <p class="progress" id="progress"></p>
+  <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+
+  <div id="tasks"></div>
+
+  <section class="panel">
+    <h2 class="sec">Keep your answers</h2>
+    <p>Save the prompts and your pod's notes so you can look back on them.</p>
+    <div class="row">
+      <button class="btn" id="copy" type="button">Copy</button>
+      <button class="btn alt" id="dl" type="button">Download</button>
+      <a class="btn alt" id="mail" href="#">Email it to me</a>
+    </div>
+    <p class="small" id="msg" role="status" style="margin-top:0.6rem"></p>
+    <p class="row"><button class="btn alt small-btn" id="reset" type="button">Clear my quest</button></p>
+  </section>
+</main>
+
+<script>
+/* ---------- EDIT HERE ---------- */
+// Each type has a list of prompts. Every pod can open and try every prompt.
+const TASKS = [
+  { id: "explain", name: "Explain", tag: "Make your work land", prompts: [
+    {"t": "The relay: explain how translation AI works, when each of you knows one piece", "task": "Between you, you hold the four key facts about how a modern translation model works. Don't show your screens. In 3 minutes, build one explanation for a 5-year-old that includes all four, and pick one person to deliver it.", "cards": ["Your fact: the system learns from huge numbers of sentences that already exist in several languages.", "Your fact: every word is turned into a list of numbers, and words used in similar contexts get similar numbers.", "Your fact: the model writes the translation one piece at a time, and each time looks back at the words that matter most. This is called attention.", "Your fact: it can sound fluent and still be wrong, and it has no built-in way to know when it is making something up."], "reflect": "Which fact was hardest to say in kid language? What did you have to leave out?"},
+    {"t": "Audience reactions: each of you plays a different listener", "task": "One of you shares one idea from your work in a single sentence. Everyone else reacts in character: what would your listener ask, misunderstand or care about? Don't say who you are. The speaker guesses each listener, then tries again for the one that stumped them.", "cards": ["You are a 5-year-old. You ask \"why?\" about everything, and you interrupt with the simplest question you can.", "You are a CEO with 30 seconds. You only care what it changes and what it costs.", "You are a poet. You care about word choice, and what is gained or lost in the telling.", "You are a skeptic. You think it's mostly hype, and you ask for proof."], "reflect": "Which reaction changed how the speaker explained it?"},
+    {"t": "Secret banned words: explain together without your own taboo words", "task": "Take turns, one sentence each, explaining how a voice assistant understands a request. Your banned words are secret. Others may call out guesses at what they are, and you confirm. If you slip, rephrase.", "cards": ["Your banned words: model, data, training.", "Your banned words: system, process, framework.", "Your banned words: learn, understand, intelligence.", "Your banned words: algorithm, optimize, parameter."], "reflect": "Which banned word was hardest to avoid, and what did you say instead?"},
+    {"t": "The whisper chain: pass one idea along the pod", "task": "Pass an idea along the pod like a game of telephone. Number yourselves, and person 1 starts. No screens while you retell. If there are more than four of you, extra people share a number and act as one.", "cards": ["You start. Read this, then whisper it in your own words to person 2: \"A transformer model reads all the words in a sentence at once and works out which ones matter most to each other.\"", "Person 1 whispers to you. Retell it to person 3, using words from your own field.", "Person 2 retells it to you. Retell it to person 4 using an analogy from everyday life.", "Person 3 retells it to you. Say it out loud to the pod, then person 1 reveals the original."], "reflect": "What drifted first: the facts, the tone or the vocabulary?"}
+  ]},
+  { id: "question", name: "Question", tag: "What fields assume", prompts: [
+    {"t": "The mystery claim: is machine translation solved?", "task": "Claim: \"Machine translation is a solved problem.\" Each of you holds a different fact. Say yours in your own words, then agree on a version of the claim that all of you can accept.", "cards": ["You are a linguist. You know: idioms, politeness levels and tone often come out wrong.", "You are an engineer. You know: on news text in major languages, automatic scores are very high.", "You are a professional translator. You know: in legal and medical work, one error matters more than the average.", "You speak a language with very little online text. You know: for thousands of languages, there is almost no data to learn from."], "reflect": "What did the word \"solved\" mean to each of you?"},
+    {"t": "Whose evidence counts? Each of you trusts a different kind", "task": "Question: \"Do people think differently in different languages?\" Each of you argues that the kind of evidence on your card is the best way to answer it. Then agree on what would convince all four of you.", "cards": ["You trust controlled experiments: change one thing, measure the result.", "You trust large-scale behavior: what millions of people actually do.", "You trust deep case studies: one situation understood in full detail.", "You trust theory: a good explanation that predicts what we haven't seen yet."], "reflect": "Which kind of evidence did the pod find hardest to agree on?"},
+    {"t": "Hidden assumptions: pretend your card is a belief of your field", "task": "Question: \"Should a translation system be judged by its score on a test set?\" Argue from the belief on your card. Don't say it's a card. Afterwards, say which belief surprised you most.", "cards": ["Your field believes: more data is always better.", "Your field believes: a result that can't be repeated doesn't count.", "Your field believes: meaning depends on context, so nothing can be measured in isolation.", "Your field believes: what people say they do and what they do are different things."], "reflect": "Which belief did you disagree with, and what would change your mind?"},
+    {"t": "Question the question: four ways to judge a translation app", "task": "Evaluate a phone translation app for two users: a tourist ordering food, and a patient at a hospital. Each of you asks the question on your card about the app. For each user, rank the four questions from most to least important.", "cards": ["Your question: is it accurate?", "Your question: is it fair to everyone who uses it?", "Your question: is it useful for what they actually need?", "Your question: do people notice when it's wrong?"], "reflect": "Did the ranking change between the two users?"}
+  ]},
+  { id: "debate", name: "Debate", tag: "Where fields disagree", prompts: [
+    {"t": "Hidden arguments: should every ML paper have a co-author from outside ML?", "task": "Topic: \"Every ML paper should have a co-author from outside ML.\" Each of you holds one argument. Share yours in your own words, build the strongest case for each side, then vote.", "cards": ["Argument for: people from other fields catch assumptions that ML people don't notice.", "Argument against: real collaboration takes time and trust, and a rule would slow people down.", "Argument for: it would make the work readable to the people it affects.", "Argument against: forced co-authorship could become box-ticking instead of real contribution."], "reflect": "Did the vote change after the arguments? Which single argument was the strongest?"},
+    {"t": "Define it first: what counts as translation?", "task": "Case: a system translates a joke word for word, and nobody laughs. Did it translate? Answer using the definition on your card, then try to write one definition the whole pod accepts.", "cards": ["Your definition: translation is a faithful transfer of the words.", "Your definition: translation is producing the same effect on the reader.", "Your definition: translation is carrying meaning into a new culture.", "Your definition: translation is doing the same job in the same situation."], "reflect": "Which definition made the joke case easiest to decide, and which made it hardest?"},
+    {"t": "Deep or broad? Argue a stance, then swap", "task": "Topic: \"Should researchers specialize deeply or work broadly across fields?\" Argue the stance on your card for one minute each. Then swap cards with someone else and argue theirs.", "cards": ["Your stance: be an expert in one thing. Depth is how real progress happens.", "Your stance: be a generalist. The big ideas come from connecting fields.", "Your stance: be T-shaped. Go deep in one area, and know enough of others to talk to them.", "Your stance: the question is wrong. Build teams that cover both, and nobody has to choose."], "reflect": "What did the other side get right?"},
+    {"t": "Keep the jargon or translate it? Argue from your seat", "task": "Topic: \"Every field should translate its jargon for the public.\" Argue from your card. Then write one rule for when to keep jargon and when to translate.", "cards": ["You are a scientist. Argue to keep it: precise words prevent mistakes.", "You are a journalist. Argue to translate: if people can't follow, the work doesn't matter.", "You are a patient or citizen. Argue what you need: to understand decisions that affect you.", "You are a student. Argue what you need: to learn a field without feeling shut out."], "reflect": "Was there a case where both sides were right?"}
+  ]},
+  { id: "translate", name: "Translate", tag: "Meaning shifts", prompts: [
+    {"t": "Idiom charades: explain yours without its words", "task": "Take turns. Explain your idiom in plain words without using any word from it, and the pod guesses it. Then ask: does any language in the pod have a version of it, and what image does that version use?", "cards": ["Your idiom: spill the beans.", "Your idiom: break a leg.", "Your idiom: it's raining cats and dogs.", "Your idiom: piece of cake."], "reflect": "Which idioms had a twin in another language, and what pictures did they use?"},
+    {"t": "One word, many fields: \"bias\"", "task": "Word: \"bias\". Each of you says what it means in your field, without reading the card aloud. How many different meanings does the pod find? Then write a one-sentence tip for avoiding a misunderstanding about it.", "cards": ["Your field is machine learning. Bias is a systematic tilt in a model's results, such as favoring some groups or outputs.", "Your field is psychology. Bias is a mental shortcut that distorts judgment.", "Your field is electronics. Bias is a steady voltage that sets a circuit's working point.", "Your field is sewing. Bias is the diagonal direction across the grain of the fabric."], "reflect": "Which two meanings were closest, and which were furthest apart?"},
+    {"t": "One word, many fields: \"kernel\"", "task": "Word: \"kernel\". Each of you says what it means in your field, without reading the card aloud. How many different meanings does the pod find? Then write a one-sentence tip for avoiding a misunderstanding about it.", "cards": ["Your field is operating systems. The kernel is the core of the system that manages the computer's resources.", "Your field is machine learning. A kernel is a function that measures how similar two things are.", "Your field is image processing. A kernel is a small grid that slides over an image to detect patterns.", "Your field is farming. A kernel is the edible seed inside a husk, like corn."], "reflect": "Which meaning would an outsider guess first?"},
+    {"t": "Same sentence, different speakers: \"That's an interesting idea.\"", "task": "Each of you says \"That's an interesting idea\" the way your character means it. Everyone else guesses the character and what it really means.", "cards": ["You are a very polite manager.", "You are a blunt old friend.", "You are an excited startup founder.", "You are your tired grandmother."], "reflect": "What carried the meaning: the words, the tone or the relationship?"},
+    {"t": "The broker: translate between two people who share no field", "task": "Four jobs. Person 1 and person 2 can only talk through person 3. Person 4 listens and notes what gets lost. If there are more of you, extra people share a job. Pick a topic from person 1's work.", "cards": ["You are the expert. Explain something from your work in your normal jargon, only to person 3.", "You are the outsider. You know nothing about person 1's field. Ask person 3 what was meant.", "You are the broker. Carry meaning between persons 1 and 2. They can't talk to each other directly.", "You are the judge. Note what got lost on the way: the facts, the tone or the assumptions."], "reflect": "What was lost most often: the facts, the tone or the assumptions?"},
+    "Each of you translates an idiom from a language you speak into English, word for word, and explains it. Can anyone guess the real meaning? What do the images in the idiom say about the culture behind it?",
+    "One of you says what an idiom from another language means in plain English, without naming it. The others guess the original wording. Then the translator reveals it. How close did you get?",
+    "Each of you describes a word with no good English translation, without saying it. The pod guesses the word or the language. Then try to translate it anyway: what does the translation lose?",
+    "English to English: each of you writes down a sentence from your own work. Pass it to the person on your left, who rephrases it as best they can. The owner corrects them. What did they get wrong, and why?",
+    { t: "Team riddle 1: a story title", clues: ["\ud83d\udc68 \u27a1\ufe0f \ud83e\udeb2", "The author's surname is also the name of a data streaming service.", "Published in German in 1915."], nudge: "What happens to the main character when he wakes up one morning?", a: "The Metamorphosis, by Franz Kafka" },
+    { t: "Team riddle 4: three words from ML", clues: ["\ud83d\udc18 (but not small)", "\ud83d\udde3\ufe0f (the thing we are all here to study)", "\ud83d\udc57 (but this kind of model predicts, it doesn't pose)"], nudge: "The initials are L, L, M.", a: "Large Language Model" },
+    { t: "Team riddle 5: two words from ML", clues: ["\ud83e\udde0", "\ud83d\udd78\ufe0f, or dots joined by lines", "It learns by adjusting its weights, not by going to the gym."], nudge: "Think of a brain, then think of a web.", a: "Neural Network" },
+    { t: "Team riddle 6: one word, three meanings", clues: ["\ud83d\udd0c\u26a1, the grey box on a power pole", "\ud83e\udd16\ud83d\ude97, the toy that changes shape", "\"Attention is all you need\""], nudge: "What do all three have in common?", a: "Transformer" },
+    { t: "Team riddle 7: a film title", clues: ["\ud83d\udd0d\u274c", "\ud83d\udd24 \u27a1\ufe0f \ud83d\udd24", "A 2003 film set in Tokyo, starring Bill Murray and Scarlett Johansson."], nudge: "It's also the first half of this evening's title.", a: "Lost in Translation (Sofia Coppola, 2003)" }
+  ]},
+  { id: "build", name: "Build", tag: "Solve it together", prompts: [
+    {"t": "Role game: each of you takes a role, shows its point of view in 10 words or fewer, and the pod guesses who you are. Then build something together that needs every role.", "game": "roles", "roles": [{"role": "Linguist", "lens": "words rarely map one to one"}, {"role": "Software engineer", "lens": "it has to run at scale and fail gracefully"}, {"role": "Product manager", "lens": "what people will actually use and pay for"}, {"role": "Psychologist", "lens": "people hear what they expect to hear"}, {"role": "Philosopher", "lens": "nobody agrees what \"understand\" even means"}, {"role": "Translator", "lens": "tone and culture matter more than the words"}, {"role": "Lawyer", "lens": "what could go wrong, and who is responsible"}, {"role": "Teacher", "lens": "how people really learn, and where they get stuck"}, {"role": "Doctor", "lens": "one mistranslated word can cost a life"}, {"role": "Data scientist", "lens": "the data is biased and incomplete"}, {"role": "Designer", "lens": "nobody reads the instructions"}, {"role": "Five-year-old", "lens": "everything needs a \"why\""}, {"role": "Skeptical user", "lens": "once it breaks, you stop trusting it"}, {"role": "Historian", "lens": "we've seen this kind of hype before"}], "problems": ["A phone app that translates live between two grandparents who share no language.", "A chatbot that answers customer questions in 40 languages.", "A tool that explains scientific papers to the public.", "A hospital system that translates discharge instructions.", "A voice assistant for a family that speaks three languages at home.", "A classroom tool that helps students from different fields write a paper together."]},
+    {"t": "The missing facts: design a tool when each of you knows a hard truth", "task": "Design a tool that helps a tourist communicate in a language they don't speak. Each of you knows one hard fact about the real world. Combine them into one design and name it.", "cards": ["You know: the tool can only handle short sentences reliably.", "You know: users often have no internet connection.", "You know: users often mix two or three languages in one sentence.", "You know: a user gives up if it takes more than 30 seconds."], "reflect": "Which fact changed the design most?"},
+    {"t": "Bring your piece: a joint project that needs all four", "task": "Design a joint project that needs all four things on your cards. Give it a name and one sentence. Which part could no single person have done?", "cards": ["Bring one method or skill you know well.", "Bring one question you care about.", "Bring one real problem you have seen.", "Bring one tool, dataset or resource you have access to."], "reflect": "What would the project have missed without the weakest of the four?"},
+    {"t": "Coin a word: build a new word that fills a gap", "task": "Invent a new word together. Each of you contributes what's on your card. Then use the word in a sentence.", "cards": ["You contribute the root: a word or word-part from a language you know.", "You contribute the gap: a feeling or situation that has no good word in your fields.", "You contribute the rules: how should it sound and be spelled so it's easy to say?", "You contribute the example: a sentence where the word would be used."], "reflect": "Would the word survive outside this pod? Why or why not?"},
+    {"t": "Plan the workshop: everybody needs a yes", "task": "Plan a one-day workshop everyone would want to attend. Each of you defends what your card needs. You win when everyone says yes.", "cards": ["You are the chair. You need a program that hangs together.", "You are a skeptic. You'll only come if it's different from what you've already seen.", "You are a first-time attendee. You worry about feeling lost.", "You are the organizer on a tiny budget. Everything costs money or favors."], "reflect": "What did you give up so everyone could say yes?"},
+    {"t": "The odd experiment: a method from one field, a question from another", "task": "Design an experiment that combines a method from one field and a question from another. Make a one-line plan.", "cards": ["You bring a method from your field.", "You bring a question from your field.", "You decide what a surprising result would look like.", "You find what could go wrong or mislead."], "reflect": "Would either field accept the result? Why or why not?"}
+  ]}
+];
+
+/* -------------------------------- */
+
+const KEY = "lost-in-translation-quest-v2";
+let state = { pod: "", tasks: {} };   // tasks[typeId][promptIndex] = { done, notes }
+let mem = null;
+const $ = id => document.getElementById(id);
+function load() { try { const s = localStorage.getItem(KEY); if (s) state = Object.assign(state, JSON.parse(s)); } catch (e) { if (mem) state = mem; } }
+function save() { mem = state; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+const ptext = pr => typeof pr === "object" ? pr.t : pr;
+const START = ["Secret banned words", "The mystery claim", "Define it first", "Idiom charades", "Coin a word"];
+function entry(tid, i) { state.tasks[tid] = state.tasks[tid] || {}; return (state.tasks[tid][i] = state.tasks[tid][i] || { done: false, notes: "" }); }
+function peek(tid, i) { return (state.tasks[tid] || {})[i] || { done: false, notes: "" }; }
+function doneCount(t) { return t.prompts.filter((_, i) => peek(t.id, i).done).length; }
+
+function render() {
+  const wrap = $("tasks"); wrap.textContent = "";
+  TASKS.forEach((t, n) => {
+    const art = document.createElement("article"); art.className = "task t" + (n + 1);
+    const head = document.createElement("header");
+    const h = document.createElement("h2"); h.textContent = t.name;
+    const tg = document.createElement("span"); tg.textContent = t.tag;
+    head.appendChild(h); head.appendChild(tg); art.appendChild(head);
+    const body = document.createElement("div"); body.className = "body";
+    const cnt = document.createElement("p"); cnt.className = "small count"; cnt.dataset.t = t.id; body.appendChild(cnt);
+    t.prompts.forEach((pr, i) => {
+      const e = peek(t.id, i);
+      const d = document.createElement("details"); d.className = "pr" + (e.done ? " done" : "");
+      const sm = document.createElement("summary"); sm.textContent = ptext(pr);
+      if (START.some(x => ptext(pr).startsWith(x))) { const bd = document.createElement("span"); bd.className = "start"; bd.textContent = "Start here"; sm.insertBefore(bd, sm.firstChild); }
+      d.appendChild(sm);
+      const inner = document.createElement("div"); inner.className = "inner";
+      if (typeof pr === "object" && pr.game === "roles") {
+        const g = document.createElement("div"); g.className = "team";
+        const i1 = document.createElement("p"); i1.innerHTML = ""; i1.textContent = "1. Each of you taps \"Deal me a role\" (if two of you get the same one, one of you deals again). Don't say your role out loud.";
+        g.appendChild(i1);
+        const rbox = document.createElement("p"); rbox.className = "clue"; rbox.hidden = true;
+        const deal = document.createElement("button"); deal.type = "button"; deal.className = "btn alt small-btn"; deal.textContent = "Deal me a role";
+        deal.addEventListener("click", () => {
+          const r = pr.roles[Math.floor(Math.random() * pr.roles.length)];
+          rbox.textContent = ""; const b1 = document.createElement("strong"); b1.textContent = "You are a " + r.role.toLowerCase() + ". ";
+          rbox.appendChild(b1); rbox.appendChild(document.createTextNode("What you know: " + r.lens + "."));
+          rbox.hidden = false; deal.textContent = "Deal me another";
+        });
+        const hideR = document.createElement("button"); hideR.type = "button"; hideR.className = "btn alt small-btn"; hideR.textContent = "Hide my role";
+        hideR.addEventListener("click", () => { rbox.hidden = true; rbox.textContent = ""; });
+        const rr = document.createElement("div"); rr.className = "row"; rr.appendChild(deal); rr.appendChild(hideR); g.appendChild(rr); g.appendChild(rbox);
+        const i2 = document.createElement("p"); i2.style.marginTop = "0.8rem";
+        i2.textContent = "2. One at a time, show your role's point of view in 10 words or fewer, without naming the role. Everyone else guesses who you are.";
+        g.appendChild(i2);
+        const i3 = document.createElement("p"); i3.textContent = "3. Pick one problem to build for, together:"; g.appendChild(i3);
+        const ul = document.createElement("ul"); ul.style.margin = "0 0 0.8rem"; ul.style.paddingLeft = "1.1rem";
+        pr.problems.forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); }); g.appendChild(ul);
+        const i4 = document.createElement("p"); i4.textContent = "4. Each of you adds the one thing your role would insist on. Combine them into one design and give it a name. What did no single role see on its own?";
+        g.appendChild(i4); inner.appendChild(g);
+      } else if (typeof pr === "object") {
+        const team = document.createElement("div"); team.className = "team";
+        const cards = pr.cards || pr.clues;
+        if (pr.task) { const tp = document.createElement("p"); tp.textContent = pr.task; team.appendChild(tp); }
+        const ins = document.createElement("p"); ins.textContent = "Number yourselves 1 to " + cards.length + " (share a number if there are more of you). Tap your number to see your private card. Keep it off the other screens."; team.appendChild(ins);
+        const row = document.createElement("div"); row.className = "row";
+        const box = document.createElement("p"); box.className = "clue"; box.hidden = true;
+        cards.forEach((c, k) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "btn alt small-btn"; b.textContent = "I'm " + (k + 1);
+          b.addEventListener("click", () => { box.textContent = (pr.cards ? "Card " : "Clue ") + (k + 1) + ": " + c; box.hidden = false; });
+          row.appendChild(b);
+        });
+        const hide = document.createElement("button"); hide.type = "button"; hide.className = "btn alt small-btn"; hide.textContent = "Hide my card";
+        hide.addEventListener("click", () => { box.hidden = true; box.textContent = ""; });
+        row.appendChild(hide); team.appendChild(row); team.appendChild(box);
+        if (pr.reflect) { const rp = document.createElement("p"); rp.style.marginTop = "0.8rem"; rp.textContent = "Then talk about it: " + pr.reflect; team.appendChild(rp); }
+        if (pr.nudge) {
+          const nd = document.createElement("details"); nd.className = "ans";
+          const ns = document.createElement("summary"); ns.textContent = "Need a nudge?"; nd.appendChild(ns);
+          const np = document.createElement("p"); np.textContent = pr.nudge; nd.appendChild(np); team.appendChild(nd);
+        }
+        if (pr.a) {
+          const ad = document.createElement("details"); ad.className = "ans";
+          const as = document.createElement("summary"); as.textContent = "Show answer"; ad.appendChild(as);
+          const ap = document.createElement("p"); ap.textContent = pr.a; ad.appendChild(ap); team.appendChild(ad);
+        }
+        inner.appendChild(team);
+      }
+      const lab = document.createElement("label"); lab.setAttribute("for", "n-" + t.id + "-" + i); lab.textContent = "Your pod's notes"; inner.appendChild(lab);
+      const ta = document.createElement("textarea"); ta.id = "n-" + t.id + "-" + i; ta.rows = 3; ta.value = e.notes || "";
+      ta.addEventListener("input", () => { entry(t.id, i).notes = ta.value; save(); refresh(); });
+      inner.appendChild(ta);
+      const dl = document.createElement("label"); dl.className = "done-label";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!e.done;
+      cb.addEventListener("change", () => { entry(t.id, i).done = cb.checked; save(); d.classList.toggle("done", cb.checked); refresh(); });
+      dl.appendChild(cb); dl.appendChild(document.createTextNode("Done"));
+      inner.appendChild(dl); d.appendChild(inner); body.appendChild(d);
+    });
+    art.appendChild(body); wrap.appendChild(art);
+  });
+  refresh();
+}
+
+function exportText() {
+  const lines = ["Lost in Translation, Found in Interdisciplinarity", "NeurIPS 2026 social, Sydney", ""];
+  if ((state.pod || "").trim()) lines.push("My pod: " + state.pod.trim(), "");
+  TASKS.forEach(t => {
+    const items = t.prompts.map((pr, i) => ({ pr, e: peek(t.id, i) })).filter(x => x.e.done || (x.e.notes || "").trim());
+    lines.push(t.name.toUpperCase());
+    if (!items.length) lines.push("(not started)");
+    items.forEach(x => {
+      lines.push("Prompt: " + ptext(x.pr) + (x.e.done ? " (done)" : ""));
+      if (typeof x.pr === "object" && x.pr.a) lines.push("Answer: " + x.pr.a);
+      lines.push("Notes: " + ((x.e.notes || "").trim() || "(none)"));
+    });
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+function refresh() {
+  const tried = TASKS.filter(t => doneCount(t) > 0).length;
+  $("progress").textContent = tried + " of " + TASKS.length + " challenge types tried";
+  $("barFill").style.width = (tried / TASKS.length * 100) + "%";
+  document.querySelectorAll(".count").forEach(el => {
+    const t = TASKS.find(x => x.id === el.dataset.t);
+    el.textContent = doneCount(t) + " of " + t.prompts.length + " done. Tap a prompt to open it.";
+  });
+  $("mail").href = "mailto:?subject=" + encodeURIComponent("My quest from the NeurIPS social") + "&body=" + encodeURIComponent(exportText());
+}
+
+$("pod").addEventListener("input", e => { state.pod = e.target.value; save(); refresh(); });
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(exportText()); $("msg").textContent = "Copied."; }
+  catch (e) { $("msg").textContent = "Couldn't copy. Use Download or Email instead."; }
+});
+$("dl").addEventListener("click", () => {
+  const blob = new Blob([exportText()], { type: "text/plain" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "my-quest.txt";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("msg").textContent = "Saved. Check your downloads.";
+});
+$("reset").addEventListener("click", () => {
+  if (!confirm("Clear your notes and start over?")) return;
+  state = { pod: "", tasks: {} }; save(); $("pod").value = ""; render();
+});
+
+load(); $("pod").value = state.pod || "";
+render();
+</script>
+</body>
+</html>

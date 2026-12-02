@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo · Lost in Translation, Found in Interdisciplinarity</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12263f; --paper: #f6f9fb; --card: #ffffff; --lagoon: #067373; --sun: #ffc247;
+    --mist: #d6e2ec; --faint: #5f7389;
+    --tile-a: #7fd8cf; --tile-b: #ffc247; --tile-c: #ff8f7a; --tile-d: #b9b2ff; --tile-ink: #12263f;
+    --shadow: #12263f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #e9f0f8; --paper: #0d1b2e; --card: #142a45; --lagoon: #5fd3cf; --mist: #2a4262; --faint: #9db3c9;
+      --shadow: #5fd3cf;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Source Serif 4", Georgia, serif; font-size: 1.1rem; line-height: 1.5; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+  h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.05; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  p { margin: 0 0 0.9rem; }
+  .small { font-size: 0.95rem; color: var(--faint); }
+  label { display: block; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0.8rem 0 0.25rem; }
+  input, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 0.55rem 0.7rem; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--lagoon); outline-offset: 2px; }
+  .you { margin: 1rem 0 1.2rem; }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 1rem 0; }
+  .sq { position: relative; min-width: 0; min-height: 5.6rem; padding: 0.3rem 0.28rem; text-align: left; overflow-wrap: break-word; hyphens: auto; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: clamp(0.54rem, 2.45vw, 0.8rem); line-height: 1.12; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--shadow); cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem; }
+  .sq:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+  .sq .who { font-family: "Source Serif 4", Georgia, serif; font-weight: 400; font-size: clamp(0.62rem, 2.6vw, 0.8rem); font-style: italic; overflow-wrap: anywhere; }
+  .sq.done { background: var(--tile); color: var(--tile-ink); }
+  .sq.done::after { content: "\2713"; position: absolute; top: 0; right: 3px; font-size: 0.7rem; }
+  .sq.done > span:first-child { padding-right: 0.35rem; }
+  .sq.free { cursor: default; justify-content: center; align-items: center; text-align: center; background: var(--tile-b); color: var(--tile-ink); }
+  .sq.win { outline: 3px solid var(--lagoon); outline-offset: 1px; }
+  .sq:nth-child(4n+1) { --tile: var(--tile-a); } .sq:nth-child(4n+2) { --tile: var(--tile-d); }
+  .sq:nth-child(4n+3) { --tile: var(--tile-c); } .sq:nth-child(4n) { --tile: var(--tile-b); }
+  .btn { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 1rem; color: var(--tile-ink); background: var(--tile-a); border: 2.5px solid var(--ink); border-radius: 999px; padding: 0.55rem 1.1rem; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 3px 0 var(--shadow); }
+  .btn.alt { background: var(--card); color: var(--ink); }
+  .btn.sun { background: var(--sun); }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+  .banner { margin: 1rem 0; padding: 1rem 1.1rem; background: var(--sun); color: var(--tile-ink); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--lagoon); }
+  .banner h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 2rem; margin: 0 0 0.2rem; line-height: 1; }
+  section.panel { margin-top: 1.8rem; }
+  h2.sec { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 1.4rem; margin: 0 0 0.5rem; }
+  dialog { width: min(92vw, 26rem); color: var(--ink); background: var(--card); border: 3px solid var(--ink); border-radius: 16px; padding: 1.1rem 1.2rem; box-shadow: 8px 8px 0 var(--lagoon); }
+  dialog::backdrop { background: rgba(10, 20, 35, 0.55); }
+  dialog h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; line-height: 1.15; margin: 0 0 0.3rem; }
+  .big { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 3.4rem; line-height: 1; margin: 0.2rem 0; color: var(--tile-ink); }
+  [hidden] { display: none !important; }
+  @media (min-width: 34rem) { .sq { min-height: 6.6rem; padding: 0.5rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your bingo card</h1>
+  <p>Your card is shuffled just for you. Find a person for each square, then tap it and note their name and how to reach them. Get five in a row, across, down or diagonally, for a prize.</p>
+  <p class="small">Only add someone's details if they are happy to share them. Everything you type stays on this phone unless you choose to send it somewhere below.</p>
+
+  <div class="you">
+    <label for="me">Your name</label>
+    <input id="me" autocomplete="name" placeholder="So Lana can find you if you get bingo">
+  </div>
+
+  <div id="win" class="banner" hidden>
+    <h2>BINGO!</h2>
+    <p id="winText"></p>
+    <div class="row">
+      <button class="btn alt" id="showWin" type="button">Show organizer</button>
+      <a class="btn" id="claimLink" href="#" target="_blank" rel="noopener" hidden>Let Lana know</a>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="panel" id="listPanel" hidden>
+    <h2 class="sec">Your people</h2>
+    <p class="small" id="count"></p>
+    <ul id="people" style="padding-left:1.1rem;margin:0 0 0.5rem"></ul>
+    <p>Keep these so you can follow up after the evening:</p>
+    <div class="row">
+      <button class="btn" id="dl" type="button">Download CSV</button>
+      <button class="btn alt" id="copy" type="button">Copy list</button>
+      <a class="btn alt" id="mail" href="#">Email it to me</a>
+      <a class="btn sun" id="after" href="#" target="_blank" rel="noopener" hidden>Send it to me after the event</a>
+    </div>
+    <p class="small" id="msg" role="status" style="margin-top:0.6rem"></p>
+    <p class="row"><button class="btn alt" id="reset" type="button" style="font-size:0.85rem;padding:0.3rem 0.8rem">Clear my card</button></p>
+  </section>
+  <section class="panel" id="joinPanel">
+    <h2 class="sec">Stay connected</h2>
+    <p>Your saved list starts with the hosts, so you can reach out to us whenever you like.</p>
+    <p id="hostLine" style="margin-bottom:1.1rem"></p>
+    <p><strong>Want us to have your details too?</strong> Add your own email and/or LinkedIn and send it to <span id="orgName"></span> to join the community list. It's your choice, and it only goes out if you tap the button.</p>
+    <label for="jEmail">Your email</label>
+    <input id="jEmail" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="jLi">Your LinkedIn (link or name)</label>
+    <input id="jLi" autocomplete="off" placeholder="linkedin.com/in/you">
+    <div class="row"><a class="btn sun" id="joinBtn" href="#">Add me to the community list</a></div>
+    <p class="small" id="joinMsg" role="status" style="margin-top:0.6rem"></p>
+  </section>
+  </main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h3 id="dlgTitle"></h3>
+    <p class="small">Ask first, then jot down what they are happy for you to keep.</p>
+    <label for="pn">Their name</label><input id="pn" autocomplete="off" required>
+    <label for="pc">How to reach them (email, LinkedIn, etc.)</label><input id="pc" autocomplete="off">
+    <label for="pt">A note to remember them by (optional)</label><textarea id="pt" rows="2"></textarea>
+    <div class="row">
+      <button class="btn" value="save" type="submit">Save</button>
+      <button class="btn alt" value="cancel" type="button" id="cancel">Cancel</button>
+      <button class="btn alt" type="button" id="clearSq" hidden>Remove</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="winDlg">
+  <h3>BINGO!</h3>
+  <div class="big" id="wName"></div>
+  <p id="wTime" class="small"></p>
+  <p>Show this screen to an organizer to collect your prize.</p>
+  <div class="row"><button class="btn" id="winClose" type="button">Close</button></div>
+</dialog>
+
+<script>
+/* ---------- EDIT HERE ---------- */
+// Pool of squares. Each person gets 24 of these at random, shuffled, with FREE in the centre.
+// Keep them short (about 45 characters or fewer) so they fit on a phone. Need at least 24.
+const POOL = [
+  // Background and field
+  "works in a different field than you",
+  "studied linguistics",
+  "studied psychology or cogsci",
+  "studied philosophy",
+  "studied the humanities",
+  "studied something unrelated to ML",
+  "changed fields at least once",
+  "works with scientists, isn't one",
+  "works in industry",
+  "works in academia",
+  "is a student",
+  "works on machine translation",
+  "reads papers outside their field",
+  "has degrees in two different fields",
+  // Language
+  "speaks a language you don't",
+  "speaks 3+ languages",
+  "grew up with 2+ languages",
+  "learned a language as an adult",
+  "is learning a language right now",
+  "has a favorite untranslatable word",
+  "has been lost in translation",
+  "knows an idiom that doesn't translate",
+  "has translated something for fun",
+  "has a word that means two things in their field",
+  "knows what \"Kafka\" means in two fields",
+  // Language and culture
+  "knows what a loonie is",
+  "knows what a \"double-double\" is",
+  "knows the difference between a bonnet and a hood",
+  "calls it \"soda\", \"pop\" or \"coke\" (and will defend it)",
+  "has mispronounced a word they only read",
+  "speaks a language with more than one word for \"you\"",
+  "speaks a language with grammatical gender",
+  "speaks a tonal language",
+  "can read a script that isn't Latin",
+  "has a name people often mispronounce",
+  "switches languages mid-sentence",
+  "dreams in another language",
+  "counts in a language other than English",
+  "has used a false friend and regretted it",
+  "knows a swear word in 3+ languages",
+  "has an accent people ask about",
+  "has taught someone a word in their language",
+  "uses a different word for the same thing than you",
+  // Aussie and Canadian slang
+  "had brekkie today",
+  "knows what an arvo is",
+  "knows what a servo is",
+  "knows what an esky is",
+  "knows what thongs are in Australia",
+  "has said \"no worries\" since landing",
+  "has been called \"mate\" already",
+  "has tried Vegemite or a Tim Tam",
+  "owns a toque",
+  "says \"washroom\", not \"restroom\"",
+  "knows what a Timbit is",
+  "calls them pencil crayons",
+  "has said \"sorry\" when someone bumped into them",
+  "has eaten poutine",
+  "has said \"eh\" this week",
+  "knows what \"heaps\" means",
+  // Communication
+  "can explain their work to a 5-year-old",
+  "explained ML to a non-ML person",
+  "has used an analogy from another field",
+  "talks to non-scientists about science",
+  "had an LLM badly misunderstand them",
+  "has chatted with an LLM in another language",
+  "has a funny mistranslation story",
+  "is a teacher or mentor",
+  "has given a talk to non-experts",
+  // Personal and fun
+  "plays a musical instrument",
+  "has a hobby far from their work",
+  "has debugged something that wasn't a bug",
+  "loves to cook",
+  "reads fiction regularly",
+  "has read a book in another language",
+  "has lived in 3+ countries",
+  "can say thank you in 5+ languages",
+  // Funny and honest
+  "isn't quite sure how they ended up here",
+  "is very jet-lagged",
+  "booked their trip at the last minute",
+  "hasn't read the schedule yet",
+  "has already gotten lost in the venue",
+  "is running on coffee alone",
+  "has no idea what time it is back home",
+  "has nodded along to a talk they didn't follow",
+  "has Googled a term mid-talk",
+  "has more than 30 browser tabs open",
+  // At the conference
+  "is here for the first time",
+  "flew further than you to get here",
+  "is going to a workshop you aren't",
+  "has a paper at NeurIPS",
+  "has a nickname in another language",
+  "is hoping to learn outside their field",
+  "has been to NeurIPS 3+ times",
+  "went to a talk outside their area"
+];
+// Optional Google Forms. Leave "" to hide the buttons. See bingo_backend_setup.md.
+// Each *Entry value is the form field id like "entry.1234567890".
+const CONFIG = {
+  organizer: "Lana",
+  organizerEmail: "sveta.sodol@gmail.com",   // where "Join the community" emails go
+  hostName: "Lana (Svetlana Sodol), organizer of this social",
+  hostEmail: "sveta.sodol@gmail.com",
+  hostLinkedIn: "",                          // e.g. "linkedin.com/in/yourname", leave "" to omit
+  claimForm: "",              // https://docs.google.com/forms/d/e/XXXX/viewform
+  claimNameEntry: "",
+  listForm: "",               // https://docs.google.com/forms/d/e/YYYY/viewform
+  listNameEntry: "",
+  listContactsEntry: ""
+};
+/* -------------------------------- */
+
+const N = 5, CENTER = 12;
+const LINES = (() => {
+  const L = [];
+  for (let r = 0; r < N; r++) L.push([...Array(N)].map((_, c) => r * N + c));
+  for (let c = 0; c < N; c++) L.push([...Array(N)].map((_, r) => r * N + c));
+  L.push([...Array(N)].map((_, i) => i * N + i)); L.push([...Array(N)].map((_, i) => i * N + (N - 1 - i)));
+  return L;
+})();
+function rand(n) { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } }
+function buildLayout() {
+  const p = POOL.slice();
+  for (let i = p.length - 1; i > 0; i--) { const j = rand(i + 1); [p[i], p[j]] = [p[j], p[i]]; }
+  const picks = p.slice(0, N * N - 1);
+  picks.splice(CENTER, 0, "FREE");
+  return picks;
+}
+const KEY = "lost-in-translation-bingo-v2";
+let state = { name: "", cells: {}, bingoAt: null, join: { email: "", linkedin: "" }, layout: null };
+let mem = null;
+function load() { try { const s = localStorage.getItem(KEY); if (s) state = Object.assign(state, JSON.parse(s)); } catch (e) { if (mem) state = mem; } }
+function save() { mem = state; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+const $ = id => document.getElementById(id);
+const isFree = i => state.layout[i] === "FREE";
+const isDone = i => isFree(i) || !!state.cells[i];
+let current = -1;
+
+function winningLine() { return LINES.find(l => l.every(isDone)) || null; }
+
+function render() {
+  const grid = $("grid"); grid.textContent = "";
+  const line = winningLine();
+  state.layout.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sq" + (isFree(i) ? " free" : "") + (isDone(i) && !isFree(i) ? " done" : "") + (line && line.includes(i) ? " win" : "");
+    const t = document.createElement("span"); t.textContent = isFree(i) ? "FREE" : text; b.appendChild(t);
+    if (state.cells[i]) { const w = document.createElement("span"); w.className = "who"; w.textContent = state.cells[i].name; b.appendChild(w); }
+    if (!isFree(i)) b.addEventListener("click", () => openSquare(i));
+    grid.appendChild(b);
+  });
+  const win = $("win");
+  if (line) {
+    if (!state.bingoAt) { state.bingoAt = new Date().toISOString(); save(); setTimeout(showWin, 250); }
+    win.hidden = false;
+    $("winText").textContent = "Five in a row. Show this to " + CONFIG.organizer + " to collect your prize.";
+  } else win.hidden = true;
+  renderList(); links();
+}
+
+function people() { return Object.keys(state.cells).map(Number).sort((a, b) => a - b).map(i => ({ square: state.layout[i], ...state.cells[i] })); }
+function hostEntry() {
+  const c = [CONFIG.hostEmail, CONFIG.hostLinkedIn].filter(Boolean).join(", ");
+  return { name: CONFIG.hostName, contact: c, square: "Hosts of the social", note: "Say hi and stay connected" };
+}
+function listText() {
+  return [hostEntry()].concat(people()).map(p => p.name + (p.contact ? " (" + p.contact + ")" : "") + " - " + p.square + (p.note ? ". " + p.note : "")).join("\n");
+}
+function renderList() {
+  const ps = people(); $("listPanel").hidden = ps.length === 0;
+  $("count").textContent = ps.length === 1 ? "1 person so far." : ps.length + " people so far.";
+  const ul = $("people"); ul.textContent = "";
+  ps.forEach(p => { const li = document.createElement("li"); li.textContent = p.name + (p.contact ? ", " + p.contact : "") + " (" + p.square + ")"; ul.appendChild(li); });
+}
+function prefill(base, pairs) {
+  const q = pairs.filter(p => p[0]).map(p => encodeURIComponent(p[0]) + "=" + encodeURIComponent(p[1]));
+  return base + (base.includes("?") ? "&" : "?") + "usp=pp_url" + (q.length ? "&" + q.join("&") : "");
+}
+function links() {
+  const name = state.name || "";
+  const claim = $("claimLink");
+  if (CONFIG.claimForm && winningLine()) { claim.href = prefill(CONFIG.claimForm, [[CONFIG.claimNameEntry, name]]); claim.hidden = false; } else claim.hidden = true;
+  const after = $("after");
+  if (CONFIG.listForm && people().length) { after.href = prefill(CONFIG.listForm, [[CONFIG.listNameEntry, name], [CONFIG.listContactsEntry, listText()]]); after.hidden = false; } else after.hidden = true;
+  const j = state.join || {};
+  const jb = $("joinBtn"), has = (j.email || "").trim() || (j.linkedin || "").trim();
+  const body = "Hi " + CONFIG.organizer + ",\n\nPlease add me to the interdisciplinary and language community list.\n\nName: " + name + "\nEmail: " + (j.email || "") + "\nLinkedIn: " + (j.linkedin || "") + "\n";
+  jb.href = has ? "mailto:" + CONFIG.organizerEmail + "?subject=" + encodeURIComponent("Add me to the community list") + "&body=" + encodeURIComponent(body) : "#";
+  jb.setAttribute("aria-disabled", has ? "false" : "true"); jb.style.opacity = has ? "1" : "0.55";
+  $("mail").href = "mailto:?subject=" + encodeURIComponent("People I met at the NeurIPS bingo") + "&body=" + encodeURIComponent(listText());
+}
+
+function openSquare(i) {
+  current = i; const c = state.cells[i] || {};
+  $("dlgTitle").textContent = state.layout[i].charAt(0).toUpperCase() + state.layout[i].slice(1);
+  $("pn").value = c.name || ""; $("pc").value = c.contact || ""; $("pt").value = c.note || "";
+  $("clearSq").hidden = !state.cells[i];
+  $("dlg").showModal();
+}
+$("form").addEventListener("submit", e => {
+  const name = $("pn").value.trim();
+  if (!name) { e.preventDefault(); return; }
+  state.cells[current] = { name, contact: $("pc").value.trim(), note: $("pt").value.trim() };
+  save(); render();
+});
+$("cancel").addEventListener("click", () => $("dlg").close());
+$("clearSq").addEventListener("click", () => { delete state.cells[current]; if (!winningLine()) state.bingoAt = null; save(); $("dlg").close(); render(); });
+
+function showWin() {
+  $("wName").textContent = state.name || "Bingo!";
+  $("wTime").textContent = state.bingoAt ? "Completed " + new Date(state.bingoAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  $("winDlg").showModal();
+}
+$("showWin").addEventListener("click", showWin);
+$("winClose").addEventListener("click", () => $("winDlg").close());
+
+$("orgName").textContent = CONFIG.organizer;
+(() => {
+  const el = $("hostLine"); el.textContent = "";
+  const b = document.createElement("strong"); b.textContent = CONFIG.hostName; el.appendChild(b);
+  const add = (label, href, text) => { el.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = href; a.textContent = text; a.target = "_blank"; a.rel = "noopener"; el.appendChild(document.createTextNode(label + " ")); el.appendChild(a); };
+  if (CONFIG.hostEmail) add("Email:", "mailto:" + CONFIG.hostEmail, CONFIG.hostEmail);
+  if (CONFIG.hostLinkedIn) add("LinkedIn:", "https://" + CONFIG.hostLinkedIn.replace(/^https?:\/\//, ""), CONFIG.hostLinkedIn);
+})();
+["jEmail", "jLi"].forEach(id => $(id).addEventListener("input", () => { state.join = { email: $("jEmail").value, linkedin: $("jLi").value }; save(); links(); }));
+$("joinBtn").addEventListener("click", e => {
+  if ($("joinBtn").getAttribute("aria-disabled") === "true") { e.preventDefault(); $("joinMsg").textContent = "Add an email or a LinkedIn first."; }
+  else $("joinMsg").textContent = "Your email app should open with a message ready to send. Tap send to finish.";
+});
+$("me").addEventListener("input", e => { state.name = e.target.value; save(); links(); });
+
+function csvEscape(s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+$("dl").addEventListener("click", () => {
+  const rows = [["Name", "Contact", "Square", "Note"]].concat([hostEntry()].concat(people()).map(p => [p.name, p.contact, p.square, p.note]));
+  const blob = new Blob([rows.map(r => r.map(csvEscape).join(",")).join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "people-i-met.csv";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("msg").textContent = "Saved. Check your downloads.";
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(listText()); $("msg").textContent = "Copied."; }
+  catch (e) { $("msg").textContent = "Couldn't copy. Use Download or Email instead."; }
+});
+$("reset").addEventListener("click", () => {
+  if (!confirm("Clear everyone you've added?")) return;
+  const n = state.name; state = { name: n, cells: {}, bingoAt: null, join: state.join }; save(); render();
+});
+
+load();
+if (!Array.isArray(state.layout) || state.layout.length !== N * N || state.layout[CENTER] !== "FREE") { state.layout = buildLayout(); state.cells = {}; state.bingoAt = null; save(); }
+$("me").value = state.name || "";
+$("jEmail").value = (state.join || {}).email || ""; $("jLi").value = (state.join || {}).linkedin || "";
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story board · Lost in Translation, Found in Interdisciplinarity</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12263f; --paper: #f6f9fb; --card: #ffffff; --lagoon: #067373; --sun: #ffc247;
+    --mist: #d6e2ec; --faint: #5f7389; --heart: #d6455d;
+    --tile-a: #7fd8cf; --tile-b: #ffc247; --tile-c: #ff8f7a; --tile-d: #b9b2ff; --tile-ink: #12263f;
+    --shadow: #12263f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #e9f0f8; --paper: #0d1b2e; --card: #142a45; --lagoon: #5fd3cf; --mist: #2a4262; --faint: #9db3c9; --heart: #ff7b8f;
+      --shadow: #5fd3cf;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Source Serif 4", Georgia, serif; font-size: 1.1rem; line-height: 1.5; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+  h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.05; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  p { margin: 0 0 0.9rem; }
+  .small { font-size: 0.95rem; color: var(--faint); }
+  label { display: block; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0.8rem 0 0.25rem; }
+  input, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 0.55rem 0.7rem; }
+  textarea { resize: vertical; min-height: 7rem; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--lagoon); outline-offset: 2px; }
+  .btn { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 1rem; color: var(--tile-ink); background: var(--tile-a); border: 2.5px solid var(--ink); border-radius: 999px; padding: 0.5rem 1.1rem; cursor: pointer; box-shadow: 0 3px 0 var(--shadow); }
+  .btn.alt { background: var(--card); color: var(--ink); }
+  .btn.small-btn { font-size: 0.9rem; padding: 0.3rem 0.85rem; }
+  .btn[aria-pressed="true"] { background: var(--sun); color: var(--tile-ink); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.8rem 0; }
+  .banner { border: 2.5px dashed var(--ink); border-radius: 12px; padding: 0.6rem 0.8rem; margin: 0.8rem 0; background: var(--card); font-size: 0.98rem; }
+  .hearts { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; margin-left: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.3rem 0 0.4rem; }
+  .chip { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--tile-ink); background: var(--tile); border: 2.5px solid var(--ink); border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; opacity: 0.6; }
+  .chip[aria-pressed="true"] { opacity: 1; box-shadow: 0 3px 0 var(--shadow); }
+  .p0 { --tile: var(--tile-a); } .p1 { --tile: var(--tile-b); } .p2 { --tile: var(--tile-c); } .p3 { --tile: var(--tile-d); }
+  .story { background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--shadow); margin: 0 0 1.3rem; overflow: hidden; }
+  .story .tag { background: var(--tile); color: var(--tile-ink); border-bottom: 3px solid var(--ink); padding: 0.35rem 1rem; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; font-size: 0.92rem; }
+  .story .txt { padding: 0.8rem 1rem 0.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .story .who { padding: 0 1rem; font-style: italic; color: var(--faint); font-size: 0.98rem; }
+  .story .act { display: flex; gap: 0.6rem; align-items: center; padding: 0.6rem 1rem 0.9rem; }
+  .heartbtn[aria-pressed="true"] { background: var(--heart); color: #fff; }
+  .link { background: none; border: 0; color: var(--faint); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; margin-left: auto; padding: 0.3rem; }
+  .shout .story { box-shadow: 0 8px 0 var(--shadow); }
+  .shout .txt { font-size: 1.45rem; line-height: 1.4; }
+  .rank { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 2.2rem; line-height: 1; padding: 0.7rem 1rem 0; color: var(--lagoon); }
+  .empty { text-align: center; color: var(--faint); padding: 2rem 0; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Story board</h1>
+  <p>Share a short story, read other people's, and heart your favorites. The most loved ones get a shoutout at the end of the evening.</p>
+
+  <div class="banner" id="mode" hidden></div>
+
+  <div class="row" role="group" aria-label="Views">
+    <button class="btn" id="tRead" type="button" aria-pressed="true">Read and vote</button>
+    <button class="btn alt" id="tPost" type="button" aria-pressed="false">Share a story</button>
+    <button class="btn alt" id="tShout" type="button" aria-pressed="false">Shoutouts</button>
+  </div>
+
+  <section id="vRead">
+    <div class="row">
+      <button class="btn alt small-btn" id="sTop" type="button" aria-pressed="true">Most loved</button>
+      <button class="btn alt small-btn" id="sNew" type="button" aria-pressed="false">Newest</button>
+      <span class="hearts" id="left" aria-live="polite"></span>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="vPost" hidden>
+    <p class="small">Keep it short and kind. Anything shared here is visible to everyone at the social. Please don't include private details or anyone's full name.</p>
+    <label id="plabel">Pick a prompt</label>
+    <div class="chips" id="prompts" role="group" aria-labelledby="plabel"></div>
+    <label for="text">Your story <span class="small" id="count">(0/400)</span></label>
+    <textarea id="text" maxlength="400" placeholder="A few sentences is plenty."></textarea>
+    <label for="name">Nickname (optional)</label>
+    <input id="name" maxlength="30" autocomplete="off" placeholder="Leave empty to post as Anonymous">
+    <div class="row"><button class="btn" id="send" type="button">Post my story</button></div>
+    <p class="small" id="postMsg" role="status"></p>
+  </section>
+
+  <section id="vShout" class="shout" hidden>
+    <p class="small">The top stories by hearts, ready to read aloud.</p>
+    <div id="shoutList"></div>
+  </section>
+</main>
+
+<script>
+/* ---------- EDIT HERE ---------- */
+// Paste your Firebase web app config below (see firebase_setup.md). Leave apiKey "" to run in demo mode.
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+const PROMPTS = [
+  "A word that got lost in translation",
+  "A time two fields misunderstood each other",
+  "Something I learned from another field",
+  "A funny mix-up with a language or an AI"
+];
+const MAX_HEARTS = 3, MAX_STORIES = 3, FLAG_HIDE = 3, MAX_LEN = 400;
+const SAMPLES = [
+  { id: "s1", prompt: PROMPTS[0], text: "Sample story: I once asked for a 'fresh' pastry in another language and got a very surprised look.", name: "Sample", t: 3 },
+  { id: "s2", prompt: PROMPTS[2], text: "Sample story: a psychologist taught me that 'bias' means something very different from what I use in my models.", name: "Sample", t: 2 },
+  { id: "s3", prompt: PROMPTS[3], text: "Sample story: my voice assistant turned 'play jazz' into a recipe for pasta.", name: "Sample", t: 1 }
+];
+/* ---------- END EDIT ---------- */
+
+const $ = id => document.getElementById(id);
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
+const mem = {};
+
+/* ---- backends: both expose { demo, uid, subscribe(cb), addStory(o), addVote(id), removeVote(id), addFlag(id) } ---- */
+function demoBackend() {
+  const KEY = "lost-in-translation-stories-demo-v1";
+  let st; try { st = JSON.parse(lsGet(KEY)); } catch (e) {}
+  if (!st) st = { stories: SAMPLES.slice(), votes: [], flags: [] };
+  const subs = [];
+  const emit = () => { lsSet(KEY, JSON.stringify(st)); subs.forEach(f => f({ stories: st.stories.slice(), votes: st.votes.slice(), flags: st.flags.slice() })); };
+  return {
+    demo: true, uid: "me",
+    subscribe(cb) { subs.push(cb); cb({ stories: st.stories.slice(), votes: st.votes.slice(), flags: st.flags.slice() }); },
+    async addStory(o) { st.stories.push({ id: "d" + Date.now(), uid: "me", t: Date.now(), ...o }); emit(); },
+    async addVote(id) { st.votes.push({ uid: "me", storyId: id }); emit(); },
+    async removeVote(id) { st.votes = st.votes.filter(v => v.storyId !== id); emit(); },
+    async addFlag(id) { st.flags.push({ uid: "me", storyId: id }); emit(); }
+  };
+}
+async function firebaseBackend() {
+  const V = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + V + "/";
+  const [{ initializeApp }, { getAuth, signInAnonymously }, fs] = await Promise.all([
+    import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")
+  ]);
+  const app = initializeApp(FIREBASE_CONFIG), auth = getAuth(app), db = fs.getFirestore(app);
+  const cred = await signInAnonymously(auth), uid = cred.user.uid;
+  const state = { stories: [], votes: [], flags: [] }, subs = [];
+  const push = () => subs.forEach(f => f({ stories: state.stories.slice(), votes: state.votes.slice(), flags: state.flags.slice() }));
+  const watch = (name, key, map) => fs.onSnapshot(fs.collection(db, name), snap => { state[key] = snap.docs.map(d => map(d.id, d.data({ serverTimestamps: "estimate" }))); push(); }, err => { console.error(err); });
+  watch("stories", "stories", (id, d) => ({ id, uid: d.uid, prompt: d.prompt, text: d.text, name: d.name, t: d.createdAt ? d.createdAt.toMillis() : Date.now() }));
+  watch("votes", "votes", (id, d) => ({ uid: d.uid, storyId: d.storyId }));
+  watch("flags", "flags", (id, d) => ({ uid: d.uid, storyId: d.storyId }));
+  return {
+    demo: false, uid,
+    subscribe(cb) { subs.push(cb); cb({ stories: state.stories.slice(), votes: state.votes.slice(), flags: state.flags.slice() }); },
+    addStory(o) { return fs.addDoc(fs.collection(db, "stories"), { name: o.name, prompt: o.prompt, text: o.text, uid, createdAt: fs.serverTimestamp() }); },
+    addVote(id) { return fs.setDoc(fs.doc(db, "votes", uid + "_" + id), { uid, storyId: id }); },
+    removeVote(id) { return fs.deleteDoc(fs.doc(db, "votes", uid + "_" + id)); },
+    addFlag(id) { return fs.setDoc(fs.doc(db, "flags", uid + "_" + id), { uid, storyId: id }); }
+  };
+}
+
+/* ---- UI ---- */
+let B = null, data = { stories: [], votes: [], flags: [] }, sort = "top", pick = 0, lastPost = 0;
+const showView = v => {
+  [["tRead", "vRead"], ["tPost", "vPost"], ["tShout", "vShout"]].forEach(([t, s]) => {
+    const on = t === v; $(t).setAttribute("aria-pressed", on); $(t).classList.toggle("alt", !on); $(s).hidden = !on;
+  });
+  render();
+};
+$("tRead").onclick = () => showView("tRead"); $("tPost").onclick = () => showView("tPost"); $("tShout").onclick = () => showView("tShout");
+$("sTop").onclick = () => { sort = "top"; $("sTop").setAttribute("aria-pressed", true); $("sNew").setAttribute("aria-pressed", false); render(); };
+$("sNew").onclick = () => { sort = "new"; $("sNew").setAttribute("aria-pressed", true); $("sTop").setAttribute("aria-pressed", false); render(); };
+
+PROMPTS.forEach((p, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip p" + i; b.textContent = p;
+  b.setAttribute("aria-pressed", i === 0); b.onclick = () => { pick = i; [...$("prompts").children].forEach((c, k) => c.setAttribute("aria-pressed", k === i)); };
+  $("prompts").appendChild(b);
+});
+$("text").addEventListener("input", () => { $("count").textContent = "(" + $("text").value.length + "/" + MAX_LEN + ")"; });
+$("name").value = lsGet("lost-in-translation-stories-name") || "";
+
+function computed() {
+  const hidden = {}; data.flags.forEach(f => { hidden[f.storyId] = (hidden[f.storyId] || 0) + 1; });
+  const counts = {}; data.votes.forEach(v => { counts[v.storyId] = (counts[v.storyId] || 0) + 1; });
+  const mine = new Set(data.votes.filter(v => v.uid === B.uid).map(v => v.storyId));
+  const flagged = new Set(data.flags.filter(f => f.uid === B.uid).map(f => f.storyId));
+  const stories = data.stories.filter(s => (hidden[s.id] || 0) < FLAG_HIDE).map(s => ({ ...s, n: counts[s.id] || 0 }));
+  return { stories, mine, flagged };
+}
+function card(s, mine, flagged, rank) {
+  const art = document.createElement("article"); art.className = "story p" + Math.max(0, PROMPTS.indexOf(s.prompt));
+  if (rank) { const r = document.createElement("div"); r.className = "rank"; r.textContent = "#" + rank; art.appendChild(r); }
+  const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = s.prompt; art.appendChild(tag);
+  const tx = document.createElement("p"); tx.className = "txt"; tx.textContent = s.text; art.appendChild(tx);
+  const who = document.createElement("p"); who.className = "who"; who.textContent = "by " + (s.name || "Anonymous"); art.appendChild(who);
+  const act = document.createElement("div"); act.className = "act";
+  const h = document.createElement("button"); h.type = "button"; h.className = "btn small-btn heartbtn alt";
+  const on = mine.has(s.id); h.setAttribute("aria-pressed", on);
+  h.textContent = (on ? "♥ " : "♡ ") + s.n; h.setAttribute("aria-label", (on ? "Remove your heart. " : "Heart this story. ") + s.n + " hearts so far");
+  h.onclick = () => toggle(s.id, on, mine.size);
+  act.appendChild(h);
+  if (s.uid !== B.uid && !flagged.has(s.id)) {
+    const f = document.createElement("button"); f.type = "button"; f.className = "link"; f.textContent = "Report";
+    f.onclick = async () => { if (confirm("Report this story as inappropriate? Stories reported by 3 people are hidden.")) { try { await B.addFlag(s.id); } catch (e) { $("left").textContent = "Couldn't send the report. Try again."; } } };
+    act.appendChild(f);
+  }
+  art.appendChild(act); return art;
+}
+async function toggle(id, on, have) {
+  if (!on && have >= MAX_HEARTS) { $("left").textContent = "You've used all " + MAX_HEARTS + " hearts. Un-heart one to move it."; return; }
+  try { on ? await B.removeVote(id) : await B.addVote(id); } catch (e) { $("left").textContent = "Couldn't save that. Check your connection."; }
+}
+function render() {
+  if (!B) return;
+  const { stories, mine, flagged } = computed();
+  $("left").textContent = (MAX_HEARTS - mine.size) + " of " + MAX_HEARTS + " hearts left";
+  const sorted = stories.slice().sort(sort === "top" ? (a, b) => b.n - a.n || b.t - a.t : (a, b) => b.t - a.t);
+  const list = $("list"); list.replaceChildren();
+  if (!sorted.length) { const e = document.createElement("p"); e.className = "empty"; e.textContent = "No stories yet. Be the first to share one."; list.appendChild(e); }
+  sorted.forEach(s => list.appendChild(card(s, mine, flagged)));
+  const top = stories.filter(s => s.n > 0).sort((a, b) => b.n - a.n || a.t - b.t).slice(0, 5);
+  const sl = $("shoutList"); sl.replaceChildren();
+  if (!top.length) { const e = document.createElement("p"); e.className = "empty"; e.textContent = "No hearts yet. Stories will show up here as people vote."; sl.appendChild(e); }
+  top.forEach((s, i) => sl.appendChild(card(s, mine, flagged, i + 1)));
+}
+$("send").onclick = async () => {
+  const text = $("text").value.trim(), name = $("name").value.trim().slice(0, 30), msg = $("postMsg");
+  if (!text) { msg.textContent = "Write a few words first."; return; }
+  const mineCount = data.stories.filter(s => s.uid === B.uid).length;
+  if (mineCount >= MAX_STORIES) { msg.textContent = "You've shared " + MAX_STORIES + " stories already. That's the limit, so everyone gets a turn."; return; }
+  if (Date.now() - lastPost < 15000) { msg.textContent = "Give it a few seconds before posting another."; return; }
+  $("send").disabled = true; msg.textContent = "Posting…";
+  try {
+    await B.addStory({ name, prompt: PROMPTS[pick], text: text.slice(0, MAX_LEN) });
+    lsSet("lost-in-translation-stories-name", name); lastPost = Date.now();
+    $("text").value = ""; $("count").textContent = "(0/" + MAX_LEN + ")";
+    msg.textContent = "Posted. Thank you!"; sort = "new"; $("sNew").onclick(); showView("tRead");
+  } catch (e) { console.error(e); msg.textContent = "Couldn't post. Check your connection and try again."; }
+  $("send").disabled = false;
+};
+
+(async function start() {
+  const banner = $("mode");
+  try {
+    if (FIREBASE_CONFIG.apiKey) B = await firebaseBackend();
+    else { B = demoBackend(); banner.textContent = "Demo mode: stories stay on this device only. Add your Firebase config to share them live."; banner.hidden = false; }
+  } catch (e) {
+    console.error(e); B = demoBackend();
+    banner.textContent = "Couldn't reach the live board, so this is a local preview. Stories won't be shared. Check your connection and reload."; banner.hidden = false;
+  }
+  B.subscribe(d => { data = d; render(); });
+})();
+</script>
+</body>
+</html>
