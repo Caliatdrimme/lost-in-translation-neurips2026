@@ -85,27 +85,22 @@
     <h2 class="sec">Your people</h2>
     <p class="small" id="count"></p>
     <ul id="people" style="padding-left:1.1rem;margin:0 0 0.5rem"></ul>
-    <p>Keep these so you can follow up after the evening:</p>
+    <p>Keep these so you can follow up after the evening.</p>
+    <p id="liLine" hidden>Want to stay in touch? You're welcome to add Lana on LinkedIn: <a id="liLink" href="#" target="_blank" rel="noopener"></a></p>
+    <label for="myEmail">Your email (optional, so the Email button is ready to go)</label>
+    <input id="myEmail" type="email" autocomplete="email" placeholder="you@example.com">
     <div class="row">
       <button class="btn" id="dl" type="button">Download CSV</button>
-      <button class="btn alt" id="copy" type="button">Copy list</button>
       <a class="btn alt" id="mail" href="#">Email it to me</a>
       <a class="btn sun" id="after" href="#" target="_blank" rel="noopener" hidden>Send it to me after the event</a>
     </div>
     <p class="small" id="msg" role="status" style="margin-top:0.6rem"></p>
     <p class="row"><button class="btn alt" id="reset" type="button" style="font-size:0.85rem;padding:0.3rem 0.8rem">Clear my card</button></p>
   </section>
-  <section class="panel" id="joinPanel">
-    <h2 class="sec">Stay connected</h2>
-    <p>Your saved list starts with the hosts, so you can reach out to us whenever you like.</p>
-    <p id="hostLine" style="margin-bottom:1.1rem"></p>
-    <p><strong>Want us to have your details too?</strong> Add your own email and/or LinkedIn and send it to <span id="orgName"></span> to join the community list. It's your choice, and it only goes out if you tap the button.</p>
-    <label for="jEmail">Your email</label>
-    <input id="jEmail" type="email" autocomplete="email" placeholder="you@example.com">
-    <label for="jLi">Your LinkedIn (link or name)</label>
-    <input id="jLi" autocomplete="off" placeholder="linkedin.com/in/you">
-    <div class="row"><a class="btn sun" id="joinBtn" href="#">Add me to the community list</a></div>
-    <p class="small" id="joinMsg" role="status" style="margin-top:0.6rem"></p>
+  <section class="panel" id="reviewPanel" hidden>
+    <h2 class="sec">All squares (for review)</h2>
+    <p class="small">Temporary list for the organizers. Each card uses 24 of these, shuffled for each person.</p>
+    <div id="reviewList"></div>
   </section>
   </main>
 
@@ -240,6 +235,7 @@ const POOL = [
   "has been to NeurIPS 3+ times",
   "went to a talk outside their area"
 ];
+const POOL_GROUPS = [["Background and field", 14], ["Language", 11], ["Language and culture", 18], ["Aussie and Canadian slang", 16], ["Communication", 9], ["Personal and fun", 8], ["Funny and honest", 10], ["At the conference", 8]];
 // Optional Google Forms. Leave "" to hide the buttons. See bingo_backend_setup.md.
 // Each *Entry value is the form field id like "entry.1234567890".
 const CONFIG = {
@@ -247,7 +243,8 @@ const CONFIG = {
   organizerEmail: "sveta.sodol@gmail.com",   // where "Join the community" emails go
   hostName: "Lana (Svetlana Sodol), organizer of this social",
   hostEmail: "sveta.sodol@gmail.com",
-  hostLinkedIn: "",                          // e.g. "linkedin.com/in/yourname", leave "" to omit
+  hostLinkedIn: "linkedin.com/in/svetlana-sodol",
+  showAllSquares: true,                      // temporary: lists every square at the bottom for review. Set false to hide.
   claimForm: "",              // https://docs.google.com/forms/d/e/XXXX/viewform
   claimNameEntry: "",
   listForm: "",               // https://docs.google.com/forms/d/e/YYYY/viewform
@@ -306,8 +303,8 @@ function render() {
 
 function people() { return Object.keys(state.cells).map(Number).sort((a, b) => a - b).map(i => ({ square: state.layout[i], ...state.cells[i] })); }
 function hostEntry() {
-  const c = [CONFIG.hostEmail, CONFIG.hostLinkedIn].filter(Boolean).join(", ");
-  return { name: CONFIG.hostName, contact: c, square: "Hosts of the social", note: "Say hi and stay connected" };
+  const c = CONFIG.hostLinkedIn || CONFIG.hostEmail || "";
+  return { name: CONFIG.hostName, contact: c, square: "Organizer of the social", note: CONFIG.hostLinkedIn ? "Say hi, or add me on LinkedIn" : "Say hi" };
 }
 function listText() {
   return [hostEntry()].concat(people()).map(p => p.name + (p.contact ? " (" + p.contact + ")" : "") + " - " + p.square + (p.note ? ". " + p.note : "")).join("\n");
@@ -328,12 +325,8 @@ function links() {
   if (CONFIG.claimForm && winningLine()) { claim.href = prefill(CONFIG.claimForm, [[CONFIG.claimNameEntry, name]]); claim.hidden = false; } else claim.hidden = true;
   const after = $("after");
   if (CONFIG.listForm && people().length) { after.href = prefill(CONFIG.listForm, [[CONFIG.listNameEntry, name], [CONFIG.listContactsEntry, listText()]]); after.hidden = false; } else after.hidden = true;
-  const j = state.join || {};
-  const jb = $("joinBtn"), has = (j.email || "").trim() || (j.linkedin || "").trim();
-  const body = "Hi " + CONFIG.organizer + ",\n\nPlease add me to the interdisciplinary and language community list.\n\nName: " + name + "\nEmail: " + (j.email || "") + "\nLinkedIn: " + (j.linkedin || "") + "\n";
-  jb.href = has ? "mailto:" + CONFIG.organizerEmail + "?subject=" + encodeURIComponent("Add me to the community list") + "&body=" + encodeURIComponent(body) : "#";
-  jb.setAttribute("aria-disabled", has ? "false" : "true"); jb.style.opacity = has ? "1" : "0.55";
-  $("mail").href = "mailto:?subject=" + encodeURIComponent("People I met at the NeurIPS bingo") + "&body=" + encodeURIComponent(listText());
+  const em = (state.email || "").trim();
+  $("mail").href = "mailto:" + encodeURIComponent(em).replace(/%40/g, "@") + "?subject=" + encodeURIComponent("People I met at the NeurIPS bingo") + "&body=" + encodeURIComponent(listText());
 }
 
 function openSquare(i) {
@@ -360,19 +353,8 @@ function showWin() {
 $("showWin").addEventListener("click", showWin);
 $("winClose").addEventListener("click", () => $("winDlg").close());
 
-$("orgName").textContent = CONFIG.organizer;
-(() => {
-  const el = $("hostLine"); el.textContent = "";
-  const b = document.createElement("strong"); b.textContent = CONFIG.hostName; el.appendChild(b);
-  const add = (label, href, text) => { el.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = href; a.textContent = text; a.target = "_blank"; a.rel = "noopener"; el.appendChild(document.createTextNode(label + " ")); el.appendChild(a); };
-  if (CONFIG.hostEmail) add("Email:", "mailto:" + CONFIG.hostEmail, CONFIG.hostEmail);
-  if (CONFIG.hostLinkedIn) add("LinkedIn:", "https://" + CONFIG.hostLinkedIn.replace(/^https?:\/\//, ""), CONFIG.hostLinkedIn);
-})();
-["jEmail", "jLi"].forEach(id => $(id).addEventListener("input", () => { state.join = { email: $("jEmail").value, linkedin: $("jLi").value }; save(); links(); }));
-$("joinBtn").addEventListener("click", e => {
-  if ($("joinBtn").getAttribute("aria-disabled") === "true") { e.preventDefault(); $("joinMsg").textContent = "Add an email or a LinkedIn first."; }
-  else $("joinMsg").textContent = "Your email app should open with a message ready to send. Tap send to finish.";
-});
+$("myEmail").addEventListener("input", e => { state.email = e.target.value; save(); links(); });
+if (CONFIG.hostLinkedIn) { const a = $("liLink"); a.href = "https://" + CONFIG.hostLinkedIn.replace(/^https?:\/\//, ""); a.textContent = CONFIG.hostLinkedIn; $("liLine").hidden = false; }
 $("me").addEventListener("input", e => { state.name = e.target.value; save(); links(); });
 
 function csvEscape(s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
@@ -383,19 +365,26 @@ $("dl").addEventListener("click", () => {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   $("msg").textContent = "Saved. Check your downloads.";
 });
-$("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(listText()); $("msg").textContent = "Copied."; }
-  catch (e) { $("msg").textContent = "Couldn't copy. Use Download or Email instead."; }
-});
 $("reset").addEventListener("click", () => {
   if (!confirm("Clear everyone you've added?")) return;
-  const n = state.name; state = { name: n, cells: {}, bingoAt: null, join: state.join }; save(); render();
+  const n = state.name; state = { ...state, name: n, cells: {}, bingoAt: null }; save(); render();
 });
+
+if (CONFIG.showAllSquares) {
+  const wrap = $("reviewList"); let k = 0;
+  POOL_GROUPS.forEach(g => {
+    const h = document.createElement("h3"); h.textContent = g[0] + " (" + g[1] + ")"; h.style.cssText = "font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.05rem;margin:1rem 0 0.2rem";
+    const ul = document.createElement("ul"); ul.style.cssText = "margin:0;padding-left:1.1rem";
+    for (let n = 0; n < g[1]; n++) { const li = document.createElement("li"); li.textContent = POOL[k++]; ul.appendChild(li); }
+    wrap.appendChild(h); wrap.appendChild(ul);
+  });
+  $("reviewPanel").hidden = false;
+}
 
 load();
 if (!Array.isArray(state.layout) || state.layout.length !== N * N || state.layout[CENTER] !== "FREE") { state.layout = buildLayout(); state.cells = {}; state.bingoAt = null; save(); }
 $("me").value = state.name || "";
-$("jEmail").value = (state.join || {}).email || ""; $("jLi").value = (state.join || {}).linkedin || "";
+$("myEmail").value = state.email || "";
 render();
 </script>
 </body>
