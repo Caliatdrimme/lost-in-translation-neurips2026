@@ -90,8 +90,9 @@
     <label for="myEmail">Your email (optional, so the Email button is ready to go)</label>
     <input id="myEmail" type="email" autocomplete="email" placeholder="you@example.com">
     <div class="row">
-      <button class="btn" id="dl" type="button">Download CSV</button>
+      <button class="btn" id="dl" type="button">Download list</button>
       <a class="btn alt" id="mail" href="#">Email it to me</a>
+      <a class="btn alt" id="gmail" href="#" target="_blank" rel="noopener">Email in browser (Gmail)</a>
       <a class="btn sun" id="after" href="#" target="_blank" rel="noopener" hidden>Send it to me after the event</a>
     </div>
     <p class="small" id="msg" role="status" style="margin-top:0.6rem"></p>
@@ -326,6 +327,7 @@ function links() {
   const after = $("after");
   if (CONFIG.listForm && people().length) { after.href = prefill(CONFIG.listForm, [[CONFIG.listNameEntry, name], [CONFIG.listContactsEntry, listText()]]); after.hidden = false; } else after.hidden = true;
   const em = (state.email || "").trim();
+  $("gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(em) + "&su=" + encodeURIComponent("People I met at the NeurIPS bingo") + "&body=" + encodeURIComponent(listText());
   $("mail").href = "mailto:" + encodeURIComponent(em).replace(/%40/g, "@") + "?subject=" + encodeURIComponent("People I met at the NeurIPS bingo") + "&body=" + encodeURIComponent(listText());
 }
 
@@ -359,9 +361,9 @@ $("me").addEventListener("input", e => { state.name = e.target.value; save(); li
 
 function csvEscape(s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 $("dl").addEventListener("click", () => {
-  const rows = [["Name", "Contact", "Square", "Note"]].concat([hostEntry()].concat(people()).map(p => [p.name, p.contact, p.square, p.note]));
-  const blob = new Blob([rows.map(r => r.map(csvEscape).join(",")).join("\n")], { type: "text/csv" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "people-i-met.csv";
+  const text = "People I met at the NeurIPS social bingo\nLost in Translation, Found in Interdisciplinarity (Sydney, 8 Dec 2026)\n\n" + listText() + "\n";
+  const blob = new Blob([text], { type: "text/plain" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "people-i-met.txt";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   $("msg").textContent = "Saved. Check your downloads.";
 });

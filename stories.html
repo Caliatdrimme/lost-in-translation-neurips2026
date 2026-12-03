@@ -152,7 +152,7 @@ async function firebaseBackend() {
   const cred = await signInAnonymously(auth), uid = cred.user.uid;
   const state = { stories: [], votes: [], flags: [] }, subs = [];
   const push = () => subs.forEach(f => f({ stories: state.stories.slice(), votes: state.votes.slice(), flags: state.flags.slice() }));
-  const watch = (name, key, map) => fs.onSnapshot(fs.collection(db, name), snap => { state[key] = snap.docs.map(d => map(d.id, d.data({ serverTimestamps: "estimate" }))); push(); }, err => { console.error(err); });
+  const watch = (name, key, map) => fs.onSnapshot(fs.collection(db, name), snap => { state[key] = snap.docs.map(d => map(d.id, d.data({ serverTimestamps: "estimate" }))); push(); }, err => { console.error(err); const bn = document.getElementById("mode"); bn.textContent = "The live board hit a problem (" + (err.code || err.message) + "). Stories may not save or show."; bn.hidden = false; });
   watch("stories", "stories", (id, d) => ({ id, uid: d.uid, prompt: d.prompt, text: d.text, name: d.name, t: d.createdAt ? d.createdAt.toMillis() : Date.now() }));
   watch("votes", "votes", (id, d) => ({ uid: d.uid, storyId: d.storyId }));
   watch("flags", "flags", (id, d) => ({ uid: d.uid, storyId: d.storyId }));
@@ -253,7 +253,8 @@ $("send").onclick = async () => {
     else { B = demoBackend(); banner.textContent = "Demo mode: stories stay on this device only. Add your Firebase config to share them live."; banner.hidden = false; }
   } catch (e) {
     console.error(e); B = demoBackend();
-    banner.textContent = "Couldn't reach the live board, so this is a local preview. Stories won't be shared. Check your connection and reload."; banner.hidden = false;
+    const why = (e && (e.code || e.message)) ? String(e.code || e.message).slice(0, 160) : "unknown";
+    banner.textContent = "Couldn't reach the live board, so this is a local preview. Stories won't be shared. Reason: " + why; banner.hidden = false;
   }
   B.subscribe(d => { data = d; render(); });
 })();
