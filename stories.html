@@ -238,11 +238,11 @@ $("send").onclick = async () => {
   if (Date.now() - lastPost < 15000) { msg.textContent = "Give it a few seconds before posting another."; return; }
   $("send").disabled = true; msg.textContent = "Posting…";
   try {
-    await B.addStory({ name, prompt: PROMPTS[pick], text: text.slice(0, MAX_LEN) });
+    await Promise.race([B.addStory({ name, prompt: PROMPTS[pick], text: text.slice(0, MAX_LEN) }), new Promise((_, rej) => setTimeout(() => rej({ code: "timeout (the Firestore database may not be created yet)" }), 8000))]);
     lsSet("lost-in-translation-stories-name", name); lastPost = Date.now();
     $("text").value = ""; $("count").textContent = "(0/" + MAX_LEN + ")";
     msg.textContent = "Posted. Thank you!"; sort = "new"; $("sNew").onclick(); showView("tRead");
-  } catch (e) { console.error(e); msg.textContent = "Couldn't post. Check your connection and try again."; }
+  } catch (e) { console.error(e); msg.textContent = "Couldn't post. Check your connection and try again. Reason: " + (e.code || e.message); }
   $("send").disabled = false;
 };
 
